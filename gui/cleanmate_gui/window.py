@@ -125,6 +125,8 @@ class Window(Adw.ApplicationWindow):
         self.pages = {}
         self.overview_stale = False  # something freed space since System Overview last measured
         self._busy = 0
+        self.crash_dialog = None  # the dialog of an uncaught error while it is open (errorview.show_crash)
+        self.crash_dialogs = 0
 
         # ── sidebar ──
         self.sidebar_list = Gtk.ListBox(css_classes=["navigation-sidebar"])
