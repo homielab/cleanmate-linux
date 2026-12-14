@@ -55,6 +55,12 @@ PACKAGE_HINT = _("This copy of CleanMate is in a folder you can change, so it do
 WRITING = {"clean", "trash", "restore", "uninstall", "reset", "maintain", "startup-set"}
 
 
+def later(fn, *args):
+    """fn(*args) on the main loop soon. Not at idle priority: a window redrawing all the time (a spinner on a
+    slow, software-rendered display) keeps the loop busy above it, and an idle callback would never run."""
+    GLib.idle_add(fn, *args, priority=GLib.PRIORITY_DEFAULT)
+
+
 def _children():
     """pid → its child pids, from /proc."""
     kids = {}
@@ -188,8 +194,8 @@ class Engine:
         argv = ["bash", self.path, "--json"]
         if as_root:
             if not self.can_ask_password() or cancellable.command not in POLKIT_ACTIONS:
-                GLib.idle_add(on_event, {"event": "failed", "status": NEEDS_PACKAGE, "stderr": []})
-                GLib.idle_add(on_done, False, NEEDS_PACKAGE)
+                later(on_event, {"event": "failed", "status": NEEDS_PACKAGE, "stderr": []})
+                later(on_done, False, NEEDS_PACKAGE)
                 return cancellable
             # pkexec from the engine's PATH (the self-test's stub), else the system's; the real path, which the
             # policy names (/usr/bin/cleanmate, not the cm link)
@@ -206,10 +212,10 @@ class Engine:
                 launcher.setenv(key, value, True)
             proc = launcher.spawnv(argv)
         except GLib.Error as e:
-            GLib.idle_add(on_event, {"event": "error", "message": e.message, "code": "engine_failed",
-                                     "args": {"detail": e.message}})
-            GLib.idle_add(on_event, {"event": "failed", "status": -1, "stderr": [e.message]})
-            GLib.idle_add(on_done, False, -1)
+            later(on_event, {"event": "error", "message": e.message, "code": "engine_failed",
+                             "args": {"detail": e.message}})
+            later(on_event, {"event": "failed", "status": -1, "stderr": [e.message]})
+            later(on_done, False, -1)
             return cancellable
         stream = Gio.DataInputStream.new(proc.get_stdout_pipe())
         errors = proc.get_stderr_pipe()

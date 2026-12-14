@@ -16,7 +16,7 @@ from gi.repository import Adw, Gio, GLib, Gtk, Pango
 
 from .a11y import named
 from . import preview, similar
-from .engine import human
+from .engine import human, later
 from .errorview import ErrorPage, Failure
 from . import findbar
 from .findbar import FindBar
@@ -364,19 +364,19 @@ class DuplicatesPage(Gtk.Box):
                 now = time.monotonic()
                 if done == total or now - last[0] > 0.1:
                     last[0] = now
-                    GLib.idle_add(show_progress, done, total)
+                    later(show_progress, done, total)
 
             groups, failure = None, None
             try:
                 photos = similar.find_photos(folder, exclusions, cancellable.is_cancelled, stats=stats)
-                GLib.idle_add(show_progress, 0, len(photos))
+                later(show_progress, 0, len(photos))
                 read = similar.hash_photos(photos, cancellable.is_cancelled, progress, cache=similar.cache_file())
                 groups = similar.group_photos(read, cancellable.is_cancelled)
             except Exception as e:  # a bug, never "no similar photos found": the error page says what went wrong
                 failure = Failure("similar photos", self.engine.env.get("HOME"))
                 failure.crashed(e)
             finally:  # the page never stays on "Searching…"
-                GLib.idle_add(finished, cancellable, groups, failure)
+                later(finished, cancellable, groups, failure)
 
         def show_progress(done, total):
             if gen == self.generation and total:
