@@ -132,6 +132,14 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.8.0" date="2026-12-15">
+      <description>
+        <p>CleanMate now comes as an AppImage for 64-bit Arm computers too.</p>
+        <ul>
+          <li>An AppImage for aarch64, such as Apple Silicon Macs running Asahi Linux</li>
+        </ul>
+      </description>
+    </release>
     <release version="2.7.0" date="2026-11-24">
       <description>
         <p>CleanMate warns you in time when a separate /home partition fills up, and System Overview knows more about your computer.</p>
