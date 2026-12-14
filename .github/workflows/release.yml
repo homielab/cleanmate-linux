@@ -1,8 +1,8 @@
 name: Release
 
-# Push a tag like v1.0.0 (its commit on main) → CI on that commit must pass, the .deb and the AppImage are built, and a
-# GitHub Release is created with them, the files `cm --update` installs (script, app tarball, SHA256SUMS) and the
-# changelog notes. The same tag also starts ppa.yml (Launchpad PPA upload).
+# Push a tag like v1.0.0 (its commit on main) → CI on that commit must pass, the .deb and the AppImages (x86_64,
+# aarch64) are built, and a GitHub Release is created with them, the files `cm --update` installs (script, app
+# tarball, SHA256SUMS) and the changelog notes. The same tag also starts ppa.yml (Launchpad PPA upload).
 on:
   push:
     tags: ["v*"]
@@ -16,7 +16,24 @@ concurrency:
   group: release-${{ github.ref_name }}
 
 jobs:
+  # The aarch64 AppImage, built and tried natively on an Arm runner (the image copies the building system's libraries)
+  appimage-arm:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the AppImage
+        run: packaging/build-appimage.sh --docker
+      - name: Try the AppImage on a system without GTK or Python
+        run: packaging/test-appimage.sh dist/*-aarch64.AppImage
+      - uses: actions/upload-artifact@v7
+        with:
+          name: appimage-aarch64
+          path: dist/*-aarch64.AppImage
+          retention-days: 1
+
   release:
+    needs: appimage-arm
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -43,7 +60,12 @@ jobs:
         run: packaging/build-appimage.sh --docker
 
       - name: Try the AppImage on a system without GTK or Python
-        run: packaging/test-appimage.sh
+        run: packaging/test-appimage.sh dist/*-x86_64.AppImage
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: appimage-aarch64
+          path: dist
 
       # `cm --update` installs these only when they match SHA256SUMS
       - name: Update files and SHA256SUMS

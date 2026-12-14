@@ -51,20 +51,20 @@ package*. Clean them with `sudo cm`, or install from the PPA or the `.deb`.
 - **Package:** download `cleanmate_<version>_all.deb` from
   [Releases](https://github.com/homielab/cleanmate-linux/releases), double-click it (App Center)
   or `sudo apt install ./cleanmate_*_all.deb`.
-- **AppImage** (no `sudo`, no packages to install): download `CleanMate-<version>-x86_64.AppImage` from
+- **AppImage** (no `sudo`, no packages to install): download `CleanMate-<version>-x86_64.AppImage`
+  (Intel/AMD) or `CleanMate-<version>-aarch64.AppImage` (64-bit Arm) from
   [Releases](https://github.com/homielab/cleanmate-linux/releases/latest), then
 
   ```bash
-  chmod +x CleanMate-*-x86_64.AppImage
-  ./CleanMate-*-x86_64.AppImage              # the desktop app (or double-click the file)
-  ./CleanMate-*-x86_64.AppImage cm           # the terminal app; any option works too: --scan, --clean, --dry-run …
-  ./CleanMate-*-x86_64.AppImage --install    # adds CleanMate to Show Apps and the cm command, both starting this file
+  chmod +x CleanMate-*.AppImage
+  ./CleanMate-*.AppImage              # the desktop app (or double-click the file)
+  ./CleanMate-*.AppImage cm           # the terminal app; any option works too: --scan, --clean, --dry-run …
+  ./CleanMate-*.AppImage --install    # adds CleanMate to Show Apps and the cm command, both starting this file
   ```
 
-  It carries its own Python, GTK 4 and libadwaita. Needs a 64-bit Intel/AMD computer with glibc 2.39 or
-  newer: Ubuntu 24.04, Debian 13, Fedora 40 and later. No FUSE (some containers and servers)? Add
-  `--appimage-extract-and-run` as the first option. Keep the file where it is after `--install` (moved
-  it? run `--install` again). Items with a 🔒 need the PPA or the `.deb`, or `sudo cm`.
+  It carries its own Python, GTK 4 and libadwaita. Needs glibc 2.39 or newer: Ubuntu 24.04, Debian 13,
+  Fedora 40, Arch and later. No FUSE (some containers and servers)? Add `--appimage-extract-and-run` as
+  the first option. Keep the file where it is after `--install` (moved it? run `--install` again). Items with a 🔒 need the PPA or the `.deb`, or `sudo cm`.
 - **Just try it:** `bash cleanmate.sh --dry-run` — everything works, nothing is deleted.
 
 Also available for macOS: [CleanMate for macOS](https://github.com/homielab/cleanmate-macos).

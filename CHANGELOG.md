@@ -6,6 +6,9 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+- An AppImage for 64-bit Arm computers (aarch64), such as Apple Silicon Macs running Asahi Linux.
+
 ## [2.7.0] - 2026-11-24
 
 ### Added
