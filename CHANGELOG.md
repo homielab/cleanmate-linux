@@ -6,6 +6,11 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+## [2.8.1] - 2026-12-15
+
+### Fixed
+- Similar Photos no longer stays on "Searching…" on computers without graphics acceleration.
+
 ## [2.8.0] - 2026-12-15
 
 ### Added
@@ -187,6 +192,7 @@ First public release of CleanMate for Linux.
 
 - Install from the PPA, the `.deb` on GitHub, snap or the install script.
 
+[2.8.1]: https://github.com/homielab/cleanmate-linux/releases/tag/v2.8.1
 [2.8.0]: https://github.com/homielab/cleanmate-linux/releases/tag/v2.8.0
 [2.7.0]: https://github.com/homielab/cleanmate-linux/releases/tag/v2.7.0
 [2.6.0]: https://github.com/homielab/cleanmate-linux/releases/tag/v2.6.0
