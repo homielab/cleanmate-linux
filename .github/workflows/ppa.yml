@@ -43,7 +43,7 @@ jobs:
           if [ -n "$PPA_GPG_PRIVATE_KEY" ]; then echo "on=true" >> "$GITHUB_OUTPUT"
           else echo "::notice::PPA upload skipped: the PPA_GPG_PRIVATE_KEY secret isn't set"; fi
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.gate.outputs.on == 'true'
         with:
           ref: ${{ env.TAG }}
@@ -125,7 +125,7 @@ jobs:
 
       - name: Keep the signed upload
         if: steps.new.outputs.yes == 'true'
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ppa-upload
           path: dist/ppa/

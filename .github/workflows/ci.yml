@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install ShellCheck ${{ env.SHELLCHECK_VERSION }} (pinned, not the runner's)
         run: |
           curl -fsSL "https://github.com/koalaman/shellcheck/releases/download/v$SHELLCHECK_VERSION/shellcheck-v$SHELLCHECK_VERSION.linux.x86_64.tar.xz" |
@@ -55,7 +55,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install pyte (terminal emulator for the TUI smoke test)
         run: python3 -m pip install --user pyte || python3 -m pip install --user --break-system-packages pyte
       - name: Install GTK 4 + libadwaita (desktop app self-test; skipped on 22.04) and GStreamer (video thumbnails)
@@ -80,7 +80,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install build tools
         run: sudo apt-get update -qq && sudo apt-get install -y -qq build-essential devscripts debhelper lintian python3-gi gir1.2-gdkpixbuf-2.0 librsvg2-common gettext
       - name: Build the source packages (the series in ppa.yml), then the noble .deb from one (as Launchpad does)
